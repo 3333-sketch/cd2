@@ -34,8 +34,16 @@ button{font:inherit;color:inherit}
 #s1{width:100%;max-width:1440px;margin:0 auto;container-type:inline-size}
 .s1-art{position:relative;width:100%;height:calc(137vh + 10.21cqw + 50vh)}
 .s1-art > *{position:absolute}
-.s1-title{left:4.58%;top:max(32px,5.5vh);margin:0;font-weight:400;font-size:min(4.6cqw,6.2vh);line-height:1.19;color:#333336;letter-spacing:-.005em}
-.s1-title span{color:#8a8a8e}
+.s1-title{left:4.58%;top:calc(max(32px,5.5vh) + 56px);margin:0;font-weight:400;font-size:min(5.6cqw,7.4vh);line-height:1.15;color:var(--ink);letter-spacing:-.005em}
+.s1-title span{display:block;margin-top:.28em;font-size:.62em;line-height:1.3;color:var(--text)}
+/* 첫 화면 맨 위 머리띠: 왼쪽 제목, 오른쪽 기간과 입장권, 아래 가로선 */
+.s1-head{left:calc(50% - 50vw);right:calc(50% - 50vw);top:0;height:64px;padding:0 calc(50vw - 50cqw + 4.94cqw) 0 calc(50vw - 50cqw + 4.58cqw);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--ink);font-size:13px;color:var(--ink);z-index:2}
+.s1-head b{font-weight:600}
+.s1-head span{display:flex;align-items:center;gap:28px}
+.s1-tk{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+.s1-tk:hover{color:var(--ctx)}
+/* 제목 아래 질문 한 줄 */
+.s1-q{left:4.58%;top:calc(max(32px,5.5vh) + 56px + min(5.6cqw,7.4vh) * 3.1);margin:0;font-size:min(1.3cqw,1.8vh);line-height:1.5;font-weight:400;letter-spacing:.01em;color:#9a9aa0}
 .s1-photo{left:49.9%;top:12.42%;width:45.1%;height:11.88%;background:#d9d9d9;display:flex;align-items:center;justify-content:center;font-size:1.9cqw;color:var(--text)}
 .s1-info{left:49.9%;margin:0;font-size:1.92cqw;color:var(--text)}
 .s1-bar{position:absolute;left:1.5%;right:1.5%;bottom:5%;height:1.2%;min-height:3px;background:rgba(255,255,255,.25)}
@@ -88,7 +96,7 @@ button{font:inherit;color:inherit}
 .pt-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #151517}
 .s1-cue{margin:0;font:500 12px var(--mono);letter-spacing:.08em;color:#6e6e75}
 /* 첫 화면 · 전시 제목과 전경 */
-.s1-meta{right:4.94%;top:max(34px,5.8vh);text-align:right;font-size:min(1.95cqw,2.6vh);line-height:2.05;color:var(--text)}
+.s1-meta{right:4.94%;top:calc(max(34px,5.8vh) + 56px);text-align:left;font-size:min(1.95cqw,2.6vh);line-height:2.05;color:var(--text)}
 .s1-meta p{margin:0}
 /* 전시 제목 밑: 전시작이 가로로 흘러가며 차례로 등장 */
 .s1-strip{--sh:min(14cqw,19vh);left:calc(50% - 50vw);right:calc(50% - 50vw);top:calc(83vh - var(--sh));height:var(--sh);overflow:hidden}
@@ -102,7 +110,14 @@ button{font:inherit;color:inherit}
 .mini-cover{background:#fff;box-sizing:border-box;padding:1.2cqw;aspect-ratio:18/22;border:1px solid #e3e3e6}
 .mc-t{display:block;font-size:1.5cqw;line-height:1.2;color:#555}
 .mc-p{position:absolute;left:46%;top:44%;width:46%;height:24%;background:#d9d9d9}
-.s1-floor{left:calc(50% - 50vw);right:calc(50% - 50vw);top:89vh;height:50vh;background:linear-gradient(#d2d2d2 0%,#e6e6e6 45%,rgba(255,255,255,0) 100%)}
+.s1-floor{left:calc(50% - 50vw);right:calc(50% - 50vw);top:89vh;bottom:0;background:#151517}
+/* 화이트 큐브의 천장 조명: 천장에 매단 트랙 레일과 스포트라이트 */
+.s1-ceil{left:calc(50% - 50vw);right:calc(50% - 50vw);top:0;height:58vh;pointer-events:none}
+.s1-ceil .rail{position:absolute;left:0;right:0;top:50vh;height:5px;background:#1c1c1e;border-radius:2px}
+.s1-ceil .sp{position:absolute;top:calc(50vh + 3px);width:0;height:0}
+.s1-ceil .sp::before{content:"";position:absolute;left:-3px;top:0;width:6px;height:9px;background:#1c1c1e}
+.s1-ceil .sp i{position:absolute;left:-9px;top:7px;width:18px;height:40px;border-radius:3px;background:#2b2b30;transform-origin:50% 2px;transform:rotate(var(--a,28deg))}
+.s1-ceil .sp i::after{content:"";position:absolute;left:1px;right:1px;bottom:-3px;height:7px;border-radius:50%;background:#fbfbfb;border:1.5px solid #0d0d0f;box-sizing:border-box}
 /* 유리문 */
 /* 유리문: 글래스모피즘 — 반투명 젖빛 유리 + 강한 블러 + 얇은 빛 테두리 */
 .gdoor{position:fixed;inset:0;z-index:60;display:flex;gap:0;padding:0;pointer-events:none}
@@ -121,9 +136,11 @@ button{font:inherit;color:inherit}
 .map{position:relative;width:min(100vw, calc(100vh * 1522 / 1226));aspect-ratio:1522/1226;container-type:inline-size}
 .map .lk{position:absolute;background:var(--tape)}
 .map .rm{position:absolute;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #222;font-size:1.8cqw;color:#111;cursor:pointer;padding:0}
-.map .rm:hover{border-width:2px}
+.map .rm:hover{border-width:2px;border-color:var(--ctx)}
 .map .rm.hall{font-size:1.8cqw}
-.map-hint{position:absolute;left:5.26%;top:76.3%;margin:0;font-size:1.97cqw;color:var(--text)}
+.map .map-exit{position:absolute;transform:translate(-50%,-50%);font-size:1.8cqw;color:#8a8a8e;white-space:nowrap}
+.map-hint{position:absolute;left:48px;top:40px;margin:0;font-size:clamp(14px,1.3vw,20px);color:var(--text);z-index:1}
+#bigmap{transform:translateY(-4vh)}
 
 /* ===================== 3. 미술관 안 (세로·가로 스크롤) ===================== */
 #s3{position:fixed;inset:0;z-index:10;background:#e2e2e5}
@@ -202,24 +219,23 @@ button{font:inherit;color:inherit}
 .gw-act button{font:500 12px var(--mono);padding:8px 14px;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink)}
 .gw-act .gw-save{background:var(--ink);color:#fff}
 .gw-act .gw-save:hover{background:var(--ctx);border-color:var(--ctx)}
-/* 출구 유리문: 위에서 내려다본 문. 아래 변에 두꺼운 선으로 보이고, 3초마다 바람에 덜커덩거린다 */
-.ex-door{position:absolute;left:50%;top:100%;width:480px;height:30px;margin:-15px 0 0 -240px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
-.ex-door .lf{position:relative;flex:1;height:8px;background:linear-gradient(#c9d6df,#aebfcb);animation:doorRattle 3s ease-in-out infinite}
-/* 문손잡이: 문짝 양면에 붙은 막대 (위에서 본 모습) */
-.ex-door .lf::before,.ex-door .lf::after{content:"";position:absolute;width:30px;height:5px;border-radius:2px;background:linear-gradient(90deg,#9d968b,#e0d9cf 50%,#a8a094);box-shadow:0 1px 2px rgba(0,0,0,.3)}
-.ex-door .lf::before{top:-9px}.ex-door .lf::after{bottom:-9px}
-.ex-door .lf.l::before,.ex-door .lf.l::after{right:8px}.ex-door .lf.r::before,.ex-door .lf.r::after{left:8px}
-.ex-door .lf.l{transform-origin:0 50%}
-.ex-door .lf.r{transform-origin:100% 50%;animation-name:doorRattleR}
-.ex-door:hover .lf{background:linear-gradient(#d8e3ea,#bfcfda)}
-@keyframes doorRattle{0%,68%,100%{transform:none}72%{transform:rotate(7deg)}76%{transform:rotate(-1deg)}80%{transform:rotate(4deg)}84%{transform:rotate(0)}88%{transform:rotate(1.5deg)}92%{transform:none}}
-@keyframes doorRattleR{0%,68%,100%{transform:none}73%{transform:rotate(-6deg)}77%{transform:rotate(1deg)}81%{transform:rotate(-3.5deg)}85%{transform:rotate(0)}89%{transform:rotate(-1deg)}93%{transform:none}}
+/* 출구 유리문: 정면에서 본 유리 양문. 출구 아래 변에 서 있고, 5초마다 살짝 흔들린다 */
+.ex-door{position:absolute;left:50%;bottom:0;width:480px;height:300px;margin-left:-240px;padding:0;border:0;background:none;cursor:pointer;display:flex;gap:4px}
+.ex-door .lf{position:relative;flex:1;background:linear-gradient(160deg,rgba(214,226,234,.75),rgba(190,206,217,.55) 55%,rgba(206,219,228,.7));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 1px 0 #fff;animation:doorRattle 5s ease-in-out infinite}
+.ex-door .lf::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.45) 38%,transparent 48%)}
+.ex-door .lf::after{content:"";position:absolute;top:42%;width:10px;height:72px;border-radius:2px;background:linear-gradient(90deg,#9d968b,#e0d9cf 50%,#a8a094);box-shadow:2px 4px 8px -3px rgba(0,0,0,.35)}
+.ex-door .lf.l::after{right:10px}.ex-door .lf.r::after{left:10px}
+.ex-door .lf.r{animation-name:doorRattleR}
+.ex-door:hover .lf{filter:brightness(1.04)}
+@keyframes doorRattle{0%,86%,100%{transform:none}89%{transform:translateX(-1.5px)}92%{transform:translateX(1px)}95%{transform:translateX(-.5px)}}
+@keyframes doorRattleR{0%,86%,100%{transform:none}89%{transform:translateX(1.5px)}92%{transform:translateX(-1px)}95%{transform:translateX(.5px)}}
 /* 누르면 화면 가득 나타나는 유리문 */
 .xdoor{z-index:70}
 .xdoor.enter{animation:fadeIn .45s ease both}
 /* 출구 밖: 관람 영수증 */
-#receipt{position:fixed;inset:0;z-index:65;background:#e2e2e5;display:flex;flex-direction:column;align-items:center;overflow:auto}
-.rc-printer{position:relative;flex:none;width:420px;height:64px;margin-top:6vh;background:#2b2b30;border-radius:10px 10px 4px 4px;z-index:2}
+#receipt.idle > *{visibility:hidden}
+#receipt{position:fixed;inset:0;z-index:65;background:#e2e2e5;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:auto}
+.rc-printer{position:relative;flex:none;width:420px;height:64px;margin-top:0;background:#2b2b30;border-radius:10px 10px 4px 4px;z-index:2}
 .rc-printer i{position:absolute;left:24px;right:24px;bottom:12px;height:6px;border-radius:3px;background:#111}
 .rc-clip{flex:none;width:340px;margin-top:-18px;overflow:hidden;padding-bottom:40px}
 .rc-paper{position:relative;background:#fff;padding:34px 28px 30px;font:500 12px/1.7 var(--mono);color:#2b2b30;box-shadow:0 18px 30px -20px rgba(0,0,0,.4);animation:rcPrint 2.6s steps(26) both;-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x;padding-bottom:40px}
@@ -334,7 +350,12 @@ button{font:inherit;color:inherit}
 @keyframes play{to{width:100%}}
 .closing{position:absolute;left:0;right:0;bottom:4%;z-index:8;text-align:center;font:600 22px/1.3 var(--serif);color:var(--ctx);padding:0 24px}
 
-.info{position:absolute;left:53%;right:6%;top:0;bottom:calc(78px + (100vh - 78px) * .12);overflow:auto;padding:11vh 0 24px}
+.info{position:absolute;left:53%;right:6%;top:0;bottom:calc(78px + (100vh - 78px) * .12);display:flex;flex-direction:column;padding:11vh 0 24px;box-sizing:border-box}
+.info > *{flex:none}
+#tabBody{flex:0 1 auto;min-height:0;overflow:auto}
+/* 맥락 체크박스: 맥락 탭 아래에 순서대로. 작품 소개 탭에서는 숨긴다 */
+.info .toggles{flex:none;align-items:flex-start;margin-top:6px;padding-top:16px}
+.info.about .toggles{display:none}
 .info h1{margin:0;font-size:clamp(24px,2.3vw,34px);font-weight:500;letter-spacing:-.01em}
 .info .sub{margin:8px 0 0;font-size:clamp(13px,1vw,16px);color:#555}
 .tabs{display:flex;gap:14px;margin:34px 0 20px}
@@ -352,7 +373,7 @@ button{font:inherit;color:inherit}
 .note.inst p{color:#777}
 .close{position:absolute;right:22px;top:16px;z-index:12;width:44px;height:44px;border:none;background:none;font-size:30px;line-height:1;color:#555;cursor:pointer}
 
-.bar{position:absolute;left:0;right:0;bottom:0;height:78px;border-top:1px solid #d4d4da;background:#fff;display:flex;align-items:center;gap:18px;padding:0 64px;z-index:15}
+.bar{position:absolute;left:0;right:0;bottom:0;height:78px;border-top:1px solid #d4d4da;background:#fff;display:flex;align-items:center;justify-content:flex-end;gap:18px;padding:0 64px;z-index:15}
 .bar .lbl{font-size:12px;color:#555;width:120px}
 .toggles{display:flex;gap:8px;flex:1;flex-wrap:wrap}
 .tg{position:relative;display:inline-flex}
@@ -383,7 +404,8 @@ button{font:inherit;color:inherit}
 .yt-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .yt iframe,.yt #ytFrame{display:block;width:100%;height:100%;border:0}
 .yt-hit{position:absolute;inset:0 0 34px;z-index:1;border:0;background:transparent;cursor:pointer}
-.yt-bar{position:absolute;left:0;right:0;bottom:0;height:34px;z-index:2;display:flex;align-items:center;gap:10px;padding:0 10px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.yt-bar > *{pointer-events:auto}
+.yt-bar{pointer-events:none;position:absolute;left:0;right:0;bottom:0;height:34px;z-index:2;display:flex;align-items:center;gap:10px;padding:0 10px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
 .yt-pp{flex:none;width:24px;height:24px;border:0;background:none;color:#fff;font:600 12px/1 var(--sans);cursor:pointer;padding:0}
 .yt-seek{flex:1;height:3px;accent-color:#fff;cursor:pointer}
 .yt-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:13px}
@@ -406,6 +428,16 @@ button{font:inherit;color:inherit}
 @keyframes seatUp{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .street.photo{background:#cfc9c0 url("images/room1-street.jpg") repeat-x}
+/* 5번 방: 홍문관 실습실 사진, 작동하는 웹진, 맥북 틀 */
+.bg.studio{background:#f3f3f1;overflow:hidden;--desk:calc(var(--ay,50%) + var(--ph,300px) / 2 + 14px + (var(--pw,400px) + 28px) * 0.049)}
+.bg.studio .studio-g{position:absolute;left:0;top:0;width:100%;height:calc(var(--desk) + 10px)}
+.bg.studio .desk{position:absolute;left:0;right:0;top:var(--desk);bottom:0;background:#1f1f22}
+.stage.on-place:has(.studio) .panel{opacity:0}
+.art.r5 .live{position:absolute;inset:0;overflow:hidden;background:#fff}
+.art.r5 .live iframe{width:1512px;height:982px;border:0;transform-origin:0 0;display:block}
+.art.r5 .devf{position:absolute;inset:-14px;border:14px solid #1c1c1e;border-radius:16px;pointer-events:none;z-index:3}
+.art.r5 .devf i{position:absolute;left:50%;top:-14px;width:16%;height:12px;margin-left:-8%;background:#1c1c1e;border-radius:0 0 6px 6px}
+.art.r5 .devf .deck{position:absolute;left:calc(-14px - (100% + 28px) * 0.08);width:calc((100% + 28px) * 1.16);top:calc(100% + 14px);height:auto;aspect-ratio:1180/200;display:block}
 .living{background:#4a4038}
 .living .floor{position:absolute;left:0;right:0;bottom:0;height:18%;background:#2f2924}
 .living .cab{position:absolute;left:36%;right:16%;bottom:12%;height:9%;background:#5a4a3c}
@@ -549,14 +581,16 @@ button{font:inherit;color:inherit}
     <div class="gd-panel gd-r" id="gdR" role="button" tabindex="0" aria-label="오른쪽 유리문"><i class="gd-handle"></i></div>
   </div>
   <div class="s1-art">
-    <h1 class="s1-title">Context Room:<br><span>A space that<br>restores context</span></h1>
-    <div class="s1-meta"><p>그래픽 디자인 전시 제 1~5 전시실</p><p>2026. 11. 16 - 12. 14</p></div>
-
+    <h1 class="s1-title">Context Room:<br><span>A space that restores context</span></h1>
+    <p class="s1-q">미술관은 무엇을 지우고, 무엇을 덧씌우는가?</p>
+    
     <!-- 전경: 복도식 전시관에 걸린 다섯 작품 -->
     <div class="s1-strip" role="img" aria-label="이번 전시작 다섯 점이 차례로 지나간다: 톤할레 콘서트 포스터, 「현기증」 타이틀 시퀀스, Sign o' the Times, 팩맨, 이 웹진">
-      <div class="s1-track" aria-hidden="true"><img src="images/room1-poster.jpg" alt=""><span><img src="images/room2-vertigo.jpg" alt=""><span class="s1-bar"><i></i><b></b></span></span><img src="images/room3-sign.jpg" alt=""><img class="px" src="images/room4-pacman-arcade.png" alt=""><div class="mini-cover"><span class="mc-t">Context Room:<br>A space that<br>restores context</span><i class="mc-p"></i></div><img src="images/room1-poster.jpg" alt=""><span><img src="images/room2-vertigo.jpg" alt=""><span class="s1-bar"><i></i><b></b></span></span><img src="images/room3-sign.jpg" alt=""><img class="px" src="images/room4-pacman-arcade.png" alt=""><div class="mini-cover"><span class="mc-t">Context Room:<br>A space that<br>restores context</span><i class="mc-p"></i></div></div>
+      <div class="s1-track" aria-hidden="true"><img src="images/room1-poster.jpg" alt=""><span><img src="images/room2-vertigo.jpg" alt=""><span class="s1-bar"><i></i><b></b></span></span><img src="images/room3-sign.jpg" alt=""><img class="px" src="images/room4-pacman-arcade.png" alt=""><img src="images/room5-door.jpg" alt=""><img src="images/room1-poster.jpg" alt=""><span><img src="images/room2-vertigo.jpg" alt=""><span class="s1-bar"><i></i><b></b></span></span><img src="images/room3-sign.jpg" alt=""><img class="px" src="images/room4-pacman-arcade.png" alt=""><img src="images/room5-door.jpg" alt=""></div>
     </div>
     <div class="s1-floor" aria-hidden="true"></div>
+    <header class="s1-head"><b>Context Room</b><span>2026. 11. 16 – 12. 14</span></header>
+    <div class="s1-ceil" aria-hidden="true"><span class="rail"></span><span class="sp" style="left:13%;--a:48deg"><i></i></span><span class="sp" style="left:31%;--a:-22deg"><i></i></span><span class="sp" style="left:50%;--a:8deg"><i></i></span><span class="sp" style="left:68%;--a:-55deg"><i></i></span><span class="sp" style="left:86%;--a:30deg"><i></i></span></div>
 
     <button class="ticket" id="ticket" type="button" aria-label="입장권을 찢고 입장하기">
       <span class="t-main">
@@ -576,7 +610,8 @@ button{font:inherit;color:inherit}
 
 <!-- 2. 지도 -->
 <section id="s2" class="screen" aria-label="전시장 지도" hidden>
-  <div class="map" id="bigmap"><p class="map-hint">감상 시작하려면 홀 클릭하기</p></div>
+  <p class="map-hint">감상 시작하려면 홀 클릭하기</p>
+  <div class="map" id="bigmap"></div>
 </section>
 
 <!-- 3. 미술관 안 -->
@@ -596,14 +631,14 @@ button{font:inherit;color:inherit}
     <h1 id="wTitle"></h1>
     <p class="sub" id="wSub"></p>
     <div class="tabs" role="tablist">
-      <button type="button" role="tab" id="tabAbout" aria-selected="true">작품 소개</button>
-      <button type="button" role="tab" id="tabNotes" aria-selected="false">맥락</button>
+      <button type="button" role="tab" id="tabNotes" aria-selected="true">맥락</button>
+      <button type="button" role="tab" id="tabAbout" aria-selected="false">작품 소개</button>
     </div>
     <div id="tabBody"></div>
+    <div class="toggles" id="toggles" role="group" aria-label="맥락 켜고 끄기"></div>
   </div>
   <button class="close" type="button" id="closeRoom" aria-label="방에서 물러서기">×</button>
   <div class="bar" role="group" aria-label="맥락 컨트롤러">
-    <div class="toggles" id="toggles"></div>
     <div class="steps">
       <button class="btn" type="button" id="backBtn">← 뒤로</button>
       <button class="btn" type="button" id="nextBtn">다음 방으로 →</button>
@@ -611,8 +646,8 @@ button{font:inherit;color:inherit}
   </div>
 </section>
 
-<script src="app.js?v=120"></script>
-<script src="door.js?v=120"></script>
+<script src="app.js?v=149"></script>
+<script src="door.js?v=149"></script>
 <script>
 /* 전시 제목 밑: 문이 열리면 작품이 오른쪽 끝에서 1번부터 차례로 들어와 왼쪽으로 흘러간다 */
 (function () {

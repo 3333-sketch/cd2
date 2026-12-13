@@ -44,9 +44,9 @@
   }
 
   /* ---------- 작품 데이터 ---------- */
-  const LABEL = { institution: "미술관", place: "장소", time: "시간", purpose: "목적", neighbor: "연결", use: "사용", sound: "소리" };
+  const LABEL = { institution: "미술관", place: "장소", time: "시간", purpose: "목적", neighbor: "연결", use: "사용", sound: "소리", device: "기기" };
   const lab = (r, k) => (r.labels && r.labels[k]) || LABEL[k]; // 방마다 이름을 바꿀 수 있다
-  const ORDER = ["institution", "place", "time", "purpose", "neighbor", "sound", "use"];
+  const ORDER = ["institution", "place", "time", "purpose", "neighbor", "sound", "device", "use"];
 
   const ROOMS = [
     {
@@ -57,7 +57,7 @@
       world: { img: "images/room1-poster.jpg", w: 376, ratio: 933 / 664, alt: "요제프 뮐러브로크만의 톤할레 연주회 포스터" },
       essay: [
         "엄격한 구성, 기하학적 도형, 절제된 산세리프. 보랏빛 바탕 위로 쐐기 모양의 삼각형들이 사선으로 흩어지고, 아래쪽에는 세로선을 사이에 두고 연주회 정보가 두 단으로 정렬되어 있다.",
-        "하지만 포스터 오른쪽 아래의 작은 글자들은 장식이 아니다. 1951년 10월 16일 화요일 저녁 8시 15분, 톤할레 대연주홀. 무소륵스키, 슈만, 차이콥스키. 지휘 에리히 슈미트, 피아노 아르투르 루빈스타인. 이 포스터는 하룻밤의 특별 연주회를 알리고 표를 팔기 위한 광고였다."
+        "하지만 포스터 오른쪽 아래의 작은 글자들은 단순한 장식이 아니다. 톤할레 대연주홀. 무소륵스키, 슈만, 차이콥스키. 지휘 에리히 슈미트, 피아노 아르투르 루빈스타인. 이 포스터는 특별 연주회의 정보를 알려주며, 표를 팔기 위한 광고의 역할을 수행했다."
       ],
       fn: "포스터 속 공연 정보는 포스터 원문에서 옮겼다. 이미지 출처와 소장처 [기입].",
       notes: {
@@ -164,8 +164,8 @@
       ],
       fn: "팩맨, 남코, 1980. 캐릭터와 상표는 권리자의 것이므로 플레이 화면은 직접 재현하지 않는다.",
       notes: {
-        institution: "뉴욕현대미술관(MoMA)이 2012년 처음 소장한 비디오게임 14점 가운데 하나다. 1980년 남코가 오락실용으로 내놓은 게임으로, 디자이너 이와타니 도루는 총을 쏘는 게임 대신 ‘먹는’ 놀이를 중심에 두어 여성도 즐길 수 있는 게임을 만들고자 했다.",
-        use: "조이스틱으로 팩맨을 움직여 유령을 피하며 미로의 점을 모두 먹는 게임이다. 큰 점을 먹으면 잠깐 동안 유령을 잡아먹을 수 있다. 방향키나 버튼으로 움직여 보자.",
+        institution: "뉴욕현대미술관(MoMA)이 2012년 처음 소장한 비디오게임 14점 가운데 하나다. 1980년 남코가 오락실용으로 내놓았다.",
+        use: "조이스틱으로 팩맨을 움직여 유령을 피하며 미로의 점을 모두 먹는 게임이다. 방향키나 버튼으로 움직여 보자.",
         purpose: "아케이드 게임기는 동전을 넣어야 움직이는 기계였다. 한 판에 동전 하나. 오락실 주인과 제작사에게 게임기는 동전을 모으는 상품이었다.",
         place: "1980년, 오락실의 아케이드 게임기. 동전을 넣어야 시작되었고, 당시 오락실에는 「스페이스 인베이더」 같은 슈팅 게임이 많았다."
       },
@@ -191,10 +191,10 @@
     },
     {
       name: "제 5 전시실", title: "Context Room", rep: "place",
-      sub: "이 웹진 자체 · 2026",
-      keys: ["institution", "place", "time", "purpose", "neighbor", "use"],
-      meta: [["작가.", "[이름]"], ["연도.", "2026"], ["매체.", "웹사이트"], ["소장.", "[소장처 기입]"]],
-      world: { mini: true, w: 360, ratio: 5 / 4, alt: "이 웹진의 첫 화면" },
+      sub: "정주아 · 2026",
+      keys: ["institution", "place", "device", "use"],
+      meta: [["작가.", "정주아"], ["연도.", "2026"], ["매체.", "웹사이트"], ["소장.", "[소장처 기입]"]],
+      world: { img: "images/room5-door.jpg", w: 460, ratio: 982 / 1512, alt: "이 웹진의 첫 화면, 유리문" },
       essay: [
         "마지막 방에는 이 웹진이 걸려 있다. 지금 보고 있는 이 화면도 그래픽 디자인이고, 마감과 과제와 폐기된 이전 기획들 사이에서 만들어졌다.",
         "화이트 큐브에 대한 책을 읽고 만든 이 웹진도 액자에 걸리는 순간 앞의 네 작품과 같은 처지에 놓인다. 클릭해도 반응하지 않는 스크린샷이 된다.",
@@ -202,36 +202,24 @@
       ],
       fn: "이 방의 ‘시간’과 ‘목적’은 첫 화면에 적힌 전시 정보를 인용한다.",
       notes: {
-        institution: "이 웹진은 어느 미술관에도 소장되지 않았다. 대신 스스로를 마지막 방에 걸었다.",
-        place: "웹 브라우저. 독자 각자의 화면 안에서 스크롤하고 누르며 읽는 웹진이다.",
-        time: "2026년, 커뮤니케이션디자인(2) 수업 기간에 만들어졌다.",
+        institution: "이 웹진은 스스로를 마지막 방에 걸었다.",
+        place: "홍문관(홍익대학교 R동) 강의실. 이 웹진은 시각디자인과 강의실 책상 위 노트북에서 만들어졌다. 다른 작품들이 거리와 극장과 오락실을 떠나왔듯, 이 웹진도 강의실 책상을 떠나 이 방에 걸렸다.",
+        device: "맥북 pro 14 화면(1512 × 982)에 맞춰 만들었다. 웹진은 보는 기기에 따라 크기가 달라질 수 있다.",
         purpose: "선정 도서 《누가 화이트 큐브를 두려워하랴》가 던진 질문, 그래픽 디자인을 어떻게 전시할 것인가에 웹진으로 답한 수업 과제다.",
-        neighbor: "화이트 큐브 웹 갤러리와 퍼즐형 웹진 기획을 거쳐 지금의 형태가 되었다.",
-        use: "독자가 직접 맥락을 켜고 끄고, 캡션을 옮기며 읽는 웹진이다."
+        use: "다시 문을 열고 웹진에 들어가보자. 포스터는 읽히고, 영상은 재생되고, 게임은 플레이되듯 웹진은 눌리고 넘겨질 때 비로소 작동한다."
       },
 
       stage: () => `
-        <div class="bg" data-l="place" style="background:#f6f6f7"></div>
+        <div class="bg studio" data-l="place"><svg class="studio-g" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1000" height="700" fill="#f3f3f1"/><rect y="600" width="1000" height="100" fill="#c9c9c7"/><rect x="40" y="250" width="120" height="350" fill="#e6d21c"/><circle cx="140" cy="430" r="5" fill="#8a8a8e"/><rect x="845" y="230" width="115" height="370" fill="#e6d21c"/><circle cx="862" cy="420" r="5" fill="#8a8a8e"/><rect x="690" y="270" width="130" height="190" fill="#fafafa" stroke="#d4d4d8" stroke-width="3"/><rect x="50" y="520" width="150" height="10" fill="#1c1c1e"/><rect x="58" y="530" width="6" height="90" fill="#1c1c1e"/><rect x="188" y="530" width="6" height="90" fill="#1c1c1e"/><rect x="90" y="470" width="58" height="46" rx="4" fill="#c8945a"/><rect x="116" y="516" width="6" height="40" fill="#2b2b30"/><rect x="230" y="520" width="150" height="10" fill="#1c1c1e"/><rect x="238" y="530" width="6" height="90" fill="#1c1c1e"/><rect x="368" y="530" width="6" height="90" fill="#1c1c1e"/><rect x="270" y="470" width="58" height="46" rx="4" fill="#c8945a"/><rect x="296" y="516" width="6" height="40" fill="#2b2b30"/><rect x="410" y="520" width="150" height="10" fill="#1c1c1e"/><rect x="418" y="530" width="6" height="90" fill="#1c1c1e"/><rect x="548" y="530" width="6" height="90" fill="#1c1c1e"/><rect x="450" y="470" width="58" height="46" rx="4" fill="#c8945a"/><rect x="476" y="516" width="6" height="40" fill="#2b2b30"/><rect x="590" y="520" width="150" height="10" fill="#1c1c1e"/><rect x="598" y="530" width="6" height="90" fill="#1c1c1e"/><rect x="728" y="530" width="6" height="90" fill="#1c1c1e"/><rect x="630" y="470" width="58" height="46" rx="4" fill="#c8945a"/><rect x="656" y="516" width="6" height="40" fill="#2b2b30"/><rect x="770" y="520" width="150" height="10" fill="#1c1c1e"/><rect x="778" y="530" width="6" height="90" fill="#1c1c1e"/><rect x="908" y="530" width="6" height="90" fill="#1c1c1e"/><rect x="810" y="470" width="58" height="46" rx="4" fill="#c8945a"/><rect x="836" y="516" width="6" height="40" fill="#2b2b30"/></svg><div class="desk"></div></div>
         <div class="panel"></div>
-        <div class="art" style="width:22vw">
-          <div class="browser" data-l="place"><span>●●●</span><span class="url">Context Room · 지금 보고 있는 페이지</span></div>
-          <div class="mini1">
-            <div class="t">Context Room:<br>A space<br>that<br>restores context</div>
-            <div class="p">맥락의 방 웹진 전경 사진</div>
-            <div class="i">그래픽 디자인 전시 5관<br>2026. 12. 14 - 12. 15<br>커뮤니케이션디자인(2)</div>
-            <div class="k"><img src="images/room1-poster.jpg" alt=""></div>
-            <button class="again" type="button" data-l="use" id="again">처음부터 다시 보기 →</button>
+        <div class="art r5" style="width:46vw">
+          <div class="mini1" style="aspect-ratio:1512/982">
+            <img src="images/room5-door.jpg" alt="이 웹진의 첫 화면, 유리문" style="display:block;width:100%;height:100%" data-off="use">
+            <div class="live" data-l="use"></div>
           </div>
-          <span class="status" data-off="use" style="top:auto;bottom:8px">스크린샷 · 클릭해도 반응하지 않음</span>
+          <div class="devf" data-l="device" aria-hidden="true"><i></i><svg class="deck" viewBox="0 0 1180 200" preserveAspectRatio="none"><polygon points="81.4,0 1098.6,0 1180,186 0,186" fill="#c8c9cd"/><rect x="0" y="186" width="1180" height="14" rx="6" fill="#a9aaae"/><polygon points="150,18 1030,18 1068,118 112,118" fill="#1e1e21"/><polygon points="455,130 725,130 742,176 438,176" fill="#b6b7bb"/><rect x="520" y="0" width="140" height="8" fill="#8f9094"/></svg></div>
         </div>
-        <div class="stamp" data-l="time" style="left:4%;top:5%">발행 2026. 12. 14 - 12. 15<br>제출 마감</div>
-        <div class="pbox" data-l="purpose" style="left:3%;top:30%;width:min(210px,29%)"><h5>의뢰 · 과제</h5>커뮤니케이션디자인(2) 기말 프로젝트. 선정 도서의 질문에 웹진으로 답할 것.</div>
-        <div class="proof" data-l="place" style="right:4%;top:5%">당신은 이미 이 작품 안에 있었다</div>
-        <div data-l="neighbor" style="position:absolute;right:4%;bottom:16%;z-index:7;display:flex;flex-direction:column;align-items:flex-end;gap:6px">
-          <div class="old"><div><b>01</b>화이트 큐브<br>웹 갤러리</div><div><b>02</b>퍼즐형<br>웹진</div></div>
-          <span class="proof" style="position:static">폐기된 이전 기획</span>
-        </div>
-        <div class="closing" id="closing" hidden>당신이 켠 맥락 역시 하나의 편집이다.</div>`
+`
     }
   ];
 
@@ -266,6 +254,14 @@
 
   /* 2. 지도 */
   buildMap($("bigmap"));
+  // 큰 지도: 제 5 전시실 아래에 '출구' (상자 없이 글자만)
+  (() => {
+    const t = document.createElement("span");
+    t.className = "map-exit";
+    t.textContent = "출구";
+    t.style.cssText = `left:${pct(765, MW)};top:${pct(1132, MH)}`;
+    $("bigmap").appendChild(t);
+  })();
   $("bigmap").addEventListener("click", (e) => {
     const b = e.target.closest(".rm");
     if (!b) return;
@@ -378,11 +374,11 @@
 
   // 전시 기조 (편집자의 글): 제목 아래, 제목과 왼쪽 맞춤
   el("div", "hall-statement", `left:${HX + 380}px;top:${HY + 340}px`, `
-    <h2>미술관은 무엇을 지우고, 무엇을 덧씌우는가</h2>
+    <h2>미술관은 무엇을 지우고, 무엇을 덧씌우는가?</h2>
     <p>선정 도서 《누가 화이트 큐브를 두려워하랴》는 하나의 질문에서 출발한다. 그래픽 디자인을 어떻게 전시할 것인가.</p>
-    <p>흰 벽과 넓은 여백, 작가명과 소장처를 적은 캡션은 그 자체로 하나의 맥락이다. 미술관은 단순한 건물이 아니라 무엇을 작품으로 볼지 정하는 제도다.</p>
-    <p>다섯 작품은 미술관이 지우는 것을 서로 다른 방식으로 보여주도록 골랐다. 포스터는 멈춰 있는 인쇄물, 타이틀 시퀀스는 움직이는 영상, 뮤직비디오는 소리, 게임은 손으로 하는 조작이다. 마지막 방에는 이 웹진 자체를 걸었다.</p>
-    <p>방마다 처음에는 ‘미술관’만 켜져 있다. 아래 패널에서 맥락을 하나씩 켜고, 회색 캡션은 끌어서 옮기거나 화면 밖으로 던져 없앨 수 있다. 회색은 미술관이 붙인 것, 빨강은 원래 있던 것이다.</p>`);
+    <p>흰 벽과 넓은 여백, 작가명과 소장처를 적은 캡션은 그 자체로 하나의 맥락이다. 미술관은 단순한 건물이 아니라 무엇을 작품으로 볼지 정하는 제도이다.</p>
+    <p>다섯 작품은 미술관이 지우는 것들을 서로 다른 방식으로 보여준다. 포스터는 멈춰 있는 인쇄물, 타이틀 시퀀스는 움직이는 영상, 뮤직비디오는 소리로 듣는 매체, 게임은 손과 눈으로 참여하는 매체이다. 마지막 방에는 이 웹진 자체를 걸었다.</p>
+    <p>방마다 처음에는 ‘미술관’만 켜져 있다. 맥락을 하나씩 켜고 캡션을 끌어 옮기며, 화이트 큐브가 무엇을 지우고 무엇을 보여주는지 직접 느껴보길 바란다.</p>`);
 
   el("div", "rules", `left:${HX + 1580}px;top:${HY + 530}px`, `
     <h3>관람 안내</h3>
@@ -575,6 +571,7 @@
     if (!xdoor.classList.contains("gone") || $("s3").hidden) return;
     xOpened = false;
     [XL, XR].forEach((p) => { p.classList.remove("glide"); xset(p, 0); });
+    showReceipt(true); // 유리문 뒤에는 영수증 화면의 바탕만 (아직 아무것도 없음)
     xdoor.classList.remove("gone", "opening");
     xdoor.classList.add("enter");
     setTimeout(() => xdoor.classList.remove("enter"), 500);
@@ -585,7 +582,7 @@
     [XL, XR].forEach((p) => { p.classList.remove("dragging"); p.classList.add("glide"); xset(p, xfull(p)); });
     xdoor.classList.add("opening");
     // 문 밖: 관람 영수증이 인쇄되어 나온다
-    setTimeout(() => { showReceipt(); xdoor.classList.add("gone"); }, 700);
+    setTimeout(() => { xdoor.classList.add("gone"); showReceipt(false); }, 720); // 문이 완전히 열린 뒤 인쇄 시작
   }
   [XL, XR].forEach((panel) => {
     const dir = panel === XL ? -1 : 1;
@@ -610,7 +607,7 @@
   const exDoor = exitEl.querySelector(".ex-door");
   exDoor.addEventListener("click", xShow);
 
-  function showReceipt() {
+  function showReceipt(idle) {
     const t = new Date(), z = (n) => String(n).padStart(2, "0");
     const rows = ROOMS.map((r, i) => `<div class="rc-row"><span>${r.name}<small>${r.title}</small></span><b>${LOG.rooms.has(i) ? "맥락 " + LOG.ctx[i].size : "–"}</b></div>`).join("");
     const total = LOG.ctx.reduce((a, c) => a + c.size, 0);
@@ -625,6 +622,7 @@
       <div class="rc-row"><span>넣은 동전</span><b>${LOG.coins}개</b></div>
       </div></div>`;
     rc.hidden = false;
+    rc.classList.toggle("idle", !!idle); // 문이 다 열리기 전에는 아무것도 보이지 않는다
     $("s3").hidden = true;
   }
   function miniCover() {
@@ -751,7 +749,7 @@
   const stage = $("stage");
   // 관람 기록 (출구 영수증용)
   const LOG = { rooms: new Set(), ctx: [0, 1, 2, 3, 4].map(() => new Set()), best: 0, coins: 0 };
-  let cur = 0, st = {}, peeled = false, tab = "about";
+  let cur = 0, st = {}, peeled = false, tab = "notes";
 
   function openRoom(i) {
     cur = i;
@@ -759,7 +757,7 @@
     st = {};
     ORDER.forEach((k) => { st[k] = k === "institution"; });
     peeled = false;
-    tab = "about";
+    tab = "notes";
     const r = ROOMS[i];
     stopGame();
     killVideo();
@@ -768,7 +766,7 @@
     dropped = false; heap.fill(0); stage.classList.remove("playing");
     const tok = stage.querySelector(".coin-tok");
     if (tok) { tok.addEventListener("click", insertCoin); tok.addEventListener("pointerenter", insertCoin); }
-    $("s4").classList.toggle("wide", i === 1 || i === 2 || i === 3); // 영상 방은 작품 쪽을 넓게
+    $("s4").classList.toggle("wide", i === 1 || i === 2 || i === 3 || i === 4); // 영상 방은 작품 쪽을 넓게
     const oldMeta = $("s4").querySelector(".meta");
     if (oldMeta) oldMeta.remove();
     $("s4").insertAdjacentHTML("beforeend", metaHTML(r));
@@ -813,6 +811,7 @@
       art.style.width = w + "px";
       cy = sh / 2 - (CB - CT) / 2 * R4S; // 0.8배로 줄인 게임기가 가운데 오도록
     } else {
+      if (art.classList.contains("r5")) cy += sh * 0.05; // 5번 방: 작품을 조금 내려 앞 책상이 너무 높지 않게
       const k = Math.min(1, availW / w, availH / h); // 벽(바닥 위) 안에 들어오도록 필요하면 줄인다
       if (k < 1) { art.style.width = w * k + "px"; w = art.offsetWidth; h = art.offsetHeight; }
     }
@@ -841,6 +840,7 @@
   }
   // 장소 사진: 포스터가 창문 사이 벽돌 벽 위 정해진 자리에 붙어 있도록, 사진을 포스터와 같은 비율로 키우고 줄인다
   function alignBg() {
+    fitLive();
     const bg = stage.querySelector(".street.photo"), art = stage.querySelector(".art");
     if (!bg || !art) return;
     const ax = parseFloat(art.style.left), ay = parseFloat(art.style.top);
@@ -905,13 +905,13 @@
   }
   function startYT(box, ytId) {
     box.classList.remove("pending");
-    box.innerHTML = `<div id="ytFrame"></div><button class="yt-hit" type="button" aria-label="재생 또는 정지"></button>
+    // 유튜브 화면은 덮지 않는다 (광고 '건너뛰기' 등 유튜브 버튼을 직접 누를 수 있게). 화면 클릭은 유튜브가 재생/정지로 처리한다
+    box.innerHTML = `<div id="ytFrame"></div>
       <div class="yt-bar"><button class="yt-pp" type="button" aria-label="정지">❚❚</button><input class="yt-seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치"></div>`;
     const pp = box.querySelector(".yt-pp"), seek = box.querySelector(".yt-seek");
     let dragging = false;
     const toggle = () => { if (!ytPlayer) return; const s = ytPlayer.getPlayerState(); if (s === 1) ytPlayer.pauseVideo(); else ytPlayer.playVideo(); };
     pp.addEventListener("click", toggle);
-    box.querySelector(".yt-hit").addEventListener("click", toggle);
     seek.addEventListener("input", () => { dragging = true; });
     seek.addEventListener("change", () => { if (ytPlayer) ytPlayer.seekTo(ytPlayer.getDuration() * seek.value / 1000, true); dragging = false; });
     loadYT().then(() => {
@@ -1024,12 +1024,27 @@
     if (cur === 3) { syncArcade(); } else { stopGame(); }
     syncVideo();
     syncSound();
+    syncLive();
   }
+  // 5번 방 사용: 멈춘 스크린샷 대신 이 웹진을 실제로 작게 띄운다
+  function syncLive() {
+    const box = stage.querySelector(".r5 .live");
+    if (!box) return;
+    if (!st.use) { box.innerHTML = ""; return; }
+    if (!box.firstChild) box.innerHTML = '<iframe src="index.html" title="작동하는 Context Room 웹진" loading="lazy"></iframe>';
+    fitLive();
+  }
+  function fitLive() {
+    const box = stage.querySelector(".r5 .live"), f = box && box.firstChild;
+    if (f) f.style.transform = `scale(${box.clientWidth / 1512})`;
+  }
+  window.addEventListener("resize", fitLive);
 
   function renderTab() {
     const r = ROOMS[cur];
     $("tabAbout").setAttribute("aria-selected", tab === "about");
     $("tabNotes").setAttribute("aria-selected", tab === "notes");
+    document.querySelector("#s4 .info").classList.toggle("about", tab === "about");
     if (tab === "about") {
       $("tabBody").innerHTML = `<div class="essay">${r.essay.map((p) => `<p>${p}</p>`).join("")}</div>`;
       return;
@@ -1040,7 +1055,7 @@
       html += `<div class="note inst"><div class="k">미술관 · 던져 버림</div><p>캡션을 화면 밖으로 던져 버렸다. 미술관이 붙인 이름표가 사라지자 작품은 소장품이 아니라 원래의 인쇄물, 영상, 게임, 웹사이트로 남는다. ‘미술관’을 다시 켜면 캡션이 벽으로 돌아온다.</p></div>`;
     }
     html += active.map((k) => `<div class="note${k === "institution" ? " inst" : ""}"><div class="k">${lab(r, k)}</div><p>${r.notes[k]}</p></div>`).join("");
-    $("tabBody").innerHTML = html || `<p style="color:#777">모든 레이어가 꺼져 있습니다. 작품만 남았습니다.</p>`;
+    $("tabBody").innerHTML = html;
   }
   $("tabAbout").addEventListener("click", () => { tab = "about"; renderTab(); });
   $("tabNotes").addEventListener("click", () => { tab = "notes"; renderTab(); });
@@ -1149,7 +1164,7 @@
   }
   const open = (x, y) => G.grid[y] && G.grid[y][x] && G.grid[y][x] !== "#";
   function step() {
-    const p = G.p;
+    const p = G.p, p0 = { x: p.x, y: p.y }, e0 = { x: G.e.x, y: G.e.y };
     if (open(p.x + G.want.x, p.y + G.want.y)) G.dir = { ...G.want };
     if (open(p.x + G.dir.x, p.y + G.dir.y)) { p.x += G.dir.x; p.y += G.dir.y; }
     if (G.grid[p.y][p.x] === ".") { G.grid[p.y][p.x] = " "; G.score += 10; }
@@ -1162,8 +1177,10 @@
       const [dx, dy] = Math.random() < .2 && opts.length > 1 ? opts[1] : opts[0];
       G.e.x += dx; G.e.y += dy; G.edir = { x: dx, y: dy };
     }
-    if (G.e.x === p.x && G.e.y === p.y) { lives--; if (lives <= 0) return gameOver(); const sc0 = G.score; gInit(false); G.score = sc0; }
-    else if (!G.grid.some((r) => r.includes("."))) gInit(true);
+    // 같은 칸에 있거나, 서로 마주 보고 칸을 맞바꾸며 지나쳐도 잡힌다
+    const swapped = p.x === e0.x && p.y === e0.y && G.e.x === p0.x && G.e.y === p0.y;
+    if ((G.e.x === p.x && G.e.y === p.y) || swapped) { lives--; if (lives <= 0) return gameOver(); const sc0 = G.score; gInit(false); G.score = sc0; }
+    else if (!G.grid.some((r) => r.includes("."))) { if (G.score > LOG.best) LOG.best = G.score; return clearGame(); } // 점을 모두 먹으면(680점) 엔딩
     if (G.score > LOG.best) LOG.best = G.score;
     const sc = $("sc");
     if (sc) sc.textContent = G.score.toLocaleString("ko-KR");
@@ -1182,7 +1199,16 @@
     x.strokeStyle = "#ffffff"; x.lineWidth = 2; x.strokeRect(G.e.x * CELL + 5, G.e.y * CELL + 5, CELL - 10, CELL - 10);
     if (dim) { x.fillStyle = "rgba(13,13,18,.72)"; x.fillRect(0, 0, c.width, c.height); }
   }
-  function startGame() { if (timer) return; gInit(false); lives = 1; stage.classList.add("playing"); draw(); timer = setInterval(step, 170); }
+  function startGame() { if (timer) return; gInit(false); lives = 1; const sc = $("sc"); if (sc) sc.textContent = "0"; stage.classList.add("playing"); draw(); timer = setInterval(step, 170); }
+  function clearGame() {
+    stopGame(); stage.classList.remove("playing");
+    const sc = $("sc"); if (sc) sc.textContent = G.score.toLocaleString("ko-KR");
+    draw(true);
+    const c = $("game"), x = c.getContext("2d");
+    x.textAlign = "center"; x.fillStyle = "#ffd84a";
+    x.font = "bold 26px Helvetica, Arial, sans-serif"; x.fillText("CLEAR", c.width / 2, c.height / 2 - 6);
+    x.fillStyle = "#e9e9ee"; x.font = "13px Helvetica, Arial, sans-serif"; x.fillText(G.score + " POINTS", c.width / 2, c.height / 2 + 20);
+  }
   function gameOver() { stopGame(); stage.classList.remove("playing"); draw(true); }
   function idleGame() { if (!G) gInit(false); draw(true); }
   // 사용: 동전이 나타나고, 누르거나 건드리면 투입구로 들어가며 게임이 시작된다
