@@ -23,6 +23,7 @@
     [L, R].forEach((p) => { p.classList.remove("dragging"); p.classList.add("glide"); setPos(p, full(p)); });
     toTop();
     door.classList.add("opening");
+    if (window.sfxDoor) window.sfxDoor(); // 문 열리는 소리 (app.js)
     setTimeout(() => { door.classList.add("gone"); lock(false); toTop(); }, 700);
   }
 

@@ -550,7 +550,7 @@
   const exFall = exitEl.querySelector(".ex-fall");
   let fallState = 0; // 0 아직, 1 떨어짐, 2 사라짐
   function exitFall(atExit) {
-    if (atExit && fallState === 0) { fallState = 1; exFall.classList.remove("bye"); exFall.classList.add("drop"); }
+    if (atExit && fallState === 0) { fallState = 1; exFall.classList.remove("bye"); exFall.classList.add("drop"); sfxTicketFall(); }
     else if (!atExit && fallState === 2) { fallState = 0; exFall.classList.remove("drop", "bye"); }
   }
   exFall.addEventListener("pointerenter", () => {
@@ -581,6 +581,7 @@
     xOpened = true;
     [XL, XR].forEach((p) => { p.classList.remove("dragging"); p.classList.add("glide"); xset(p, xfull(p)); });
     xdoor.classList.add("opening");
+    sfxDoor(); // 문 열리는 소리
     // 문 밖: 관람 영수증이 인쇄되어 나온다
     setTimeout(() => { xdoor.classList.add("gone"); showReceipt(false); }, 720); // 문이 완전히 열린 뒤 인쇄 시작
   }
@@ -1093,12 +1094,106 @@
   $("tabAbout").addEventListener("click", () => { tab = "about"; renderTab(); });
   $("tabNotes").addEventListener("click", () => { tab = "notes"; renderTab(); });
 
+  // ── 효과음 (Web Audio로 직접 합성. 따로 음원 파일 없음) ──
+  // 포스터 뜯기(1번 방 시간), 동전 떨어짐·동전 넣기·게임 켜짐(4번 방), 입장권 떨어짐(출구)
+  let AC = null, SFXOUT = null;
+  function ac() {
+    if (!AC) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      AC = new C(); SFXOUT = AC.createGain(); SFXOUT.gain.value = 0.55; SFXOUT.connect(AC.destination);
+    }
+    if (AC.state === "suspended") AC.resume().catch(() => {});
+    return AC;
+  }
+  document.addEventListener("pointerdown", () => { ac(); }, { capture: true });
+  function noiseBuf(sec, fill) {
+    const a = ac(), n = Math.floor(a.sampleRate * sec), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = fill(i / a.sampleRate, i);
+    return b;
+  }
+  function playBuf(buf, when, chain) {
+    const a = ac(), s = a.createBufferSource(); s.buffer = buf;
+    let node = s; (chain || []).forEach((f) => { node.connect(f); node = f; }); node.connect(SFXOUT);
+    s.start(a.currentTime + (when || 0));
+  }
+  function filt(type, f, q) { const x = ac().createBiquadFilter(); x.type = type; x.frequency.value = f; if (q) x.Q.value = q; return x; }
+  // 종이 찢기: 잘게 끊기는 섬유 소리가 1.6초 동안 이어진다
+  function sfxTear() {
+    if (!ac()) return;
+    let g = 0;
+    const buf = noiseBuf(1.6, (t) => {
+      if (Math.random() < 0.004) g = 0.5 + Math.random() * 0.5; g *= 0.985;
+      const env = Math.min(1, t / 0.05) * (t < 1.35 ? 1 : Math.max(0, 1 - (t - 1.35) / 0.25));
+      return (Math.random() * 2 - 1) * env * (0.25 + g) * (0.8 + 0.2 * Math.sin(t * 60));
+    });
+    playBuf(buf, 0, [filt("highpass", 900), filt("lowpass", 6500), (() => { const v = ac().createGain(); v.gain.value = 0.9; return v; })()]);
+  }
+  // 동전 하나가 부딪히는 짤랑 소리 (금속의 어긋난 배음)
+  function clink(when, vol, base) {
+    const a = ac(); if (!a) return;
+    const t0 = a.currentTime + when, f = (base || 2600) * (0.92 + Math.random() * 0.16);
+    [1, 1.47, 2.09, 2.76].forEach((m, i) => {
+      const o = a.createOscillator(), v = a.createGain();
+      o.type = "sine"; o.frequency.value = f * m;
+      v.gain.setValueAtTime(0, t0); v.gain.linearRampToValueAtTime(vol / (i + 1.4), t0 + 0.002);
+      v.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12 + 0.18 / (i + 1));
+      o.connect(v); v.connect(SFXOUT); o.start(t0); o.stop(t0 + 0.4);
+    });
+    playBuf(noiseBuf(0.02, (t) => (Math.random() * 2 - 1) * (1 - t / 0.02) * vol * 0.6), when, [filt("highpass", 3000)]);
+  }
+  // 동전함에 동전이 떨어진다 (동전마다 떨어지는 시간에 맞춰)
+  function sfxCoinDrop(delays) { if (!ac()) return; delays.forEach((d) => { clink(d + 0.44, 0.28, 2200); if (Math.random() < 0.5) clink(d + 0.5, 0.12, 2900); }); }
+  // 투입구에 동전 넣기: 스르륵 미끄러진 뒤 딸깍
+  function sfxCoinIn() {
+    const a = ac(); if (!a) return;
+    playBuf(noiseBuf(0.22, (t) => (Math.random() * 2 - 1) * Math.sin(Math.PI * t / 0.22) * 0.35), 0.4, [filt("bandpass", 3200, 2)]);
+    const t0 = a.currentTime + 0.63, o = a.createOscillator(), v = a.createGain();
+    o.type = "triangle"; o.frequency.setValueAtTime(180, t0); o.frequency.exponentialRampToValueAtTime(70, t0 + 0.12);
+    v.gain.setValueAtTime(0.5, t0); v.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16);
+    o.connect(v); v.connect(SFXOUT); o.start(t0); o.stop(t0 + 0.2);
+    clink(0.63, 0.22, 1800);
+  }
+  // 게임이 켜지는 소리: 짧은 8비트 상승음 (원작 음악은 쓰지 않음)
+  function sfxGameOn() {
+    const a = ac(); if (!a) return;
+    const notes = [523, 659, 784, 1047, 784, 1047, 1319];
+    const lens = [0.07, 0.07, 0.07, 0.11, 0.07, 0.07, 0.26];
+    let t = a.currentTime + 0.02;
+    notes.forEach((f, i) => {
+      const o = a.createOscillator(), v = a.createGain();
+      o.type = "square"; o.frequency.value = f;
+      v.gain.setValueAtTime(0.09, t); v.gain.setValueAtTime(0.09, t + lens[i] * 0.8); v.gain.linearRampToValueAtTime(0, t + lens[i]);
+      o.connect(v); v.connect(SFXOUT); o.start(t); o.stop(t + lens[i] + 0.01);
+      t += lens[i];
+    });
+  }
+  // 입장권 반쪽이 팔랑이며 떨어진다: 흔들릴 때마다 사락, 마지막에 바닥에 톡
+  function sfxTicketFall() {
+    if (!ac()) return;
+    [0.05, 0.38, 0.74, 1.12, 1.5, 1.86, 2.24, 2.62].forEach((w, i) => {
+      const len = 0.22, vol = 0.32 * (1 - i * 0.07);
+      playBuf(noiseBuf(len, (t) => (Math.random() * 2 - 1) * Math.sin(Math.PI * t / len) ** 2 * vol), w, [filt("bandpass", 1100 + (i % 2) * 400, 0.9)]);
+    });
+    playBuf(noiseBuf(0.05, (t) => (Math.random() * 2 - 1) * (1 - t / 0.05) ** 2 * 0.5), 2.98, [filt("bandpass", 1800, 1.2)]);
+  }
+
+  // 유리문이 열리는 소리: 딸깍 풀리는 소리 뒤에 문짝이 옆으로 미끄러진다
+  function sfxDoor() {
+    const a = ac(); if (!a) return;
+    playBuf(noiseBuf(0.03, (t) => (Math.random() * 2 - 1) * (1 - t / 0.03) ** 2 * 0.5), 0, [filt("bandpass", 2400, 1.5)]);
+    const len = 0.75;
+    playBuf(noiseBuf(len, (t) => (Math.random() * 2 - 1) * Math.min(1, t / 0.08) * (1 - t / len) ** 1.5 * 0.45), 0.03, [filt("lowpass", 900), filt("highpass", 120)]);
+  }
+  window.sfxDoor = sfxDoor;
+
   $("toggles").addEventListener("change", (e) => {
     const k = e.target.dataset.k;
     if (!k) return;
     st[k] = e.target.checked;
     if (st[k] && k !== "institution") LOG.ctx[cur].add(k);
     if (k === "institution") peeled = false;
+    if (k === "time" && st.time && cur === 0) sfxTear(); // 1번 포스터가 뜯기는 소리
     tab = "notes";
     apply();
   });
@@ -1252,11 +1347,13 @@
     tok.style.setProperty("--tx", (b.left + b.width / 2 - (a.left + a.width / 2)) + "px");
     tok.style.setProperty("--ty", (b.top + b.height / 2 - (a.top + a.height / 2)) + "px");
     tok.classList.add("going");
+    sfxCoinIn();
     setTimeout(() => {
       tok.classList.remove("going");
       if (!st.use || cur !== 3) return;
       addCoins(1);
       LOG.coins++;
+      sfxGameOn();
       startGame();
     }, 650);
   }
@@ -1266,6 +1363,7 @@
   function addCoins(n, burst) {
     const box = stage.querySelector(".cb-coins");
     if (!box) return;
+    const drops = [];
     for (let k = 0; k < n; k++) {
       let col = Math.round((COLS - 1) / 2 + (Math.random() + Math.random() + Math.random() - 1.5) * 4);
       col = Math.max(0, Math.min(COLS - 1, col));
@@ -1279,11 +1377,13 @@
       c.style.bottom = (heap[col] * 9 + Math.random() * 3) + "px";
       heap[col]++;
       c.style.zIndex = heap[col];
-      c.style.animationDelay = (burst ? Math.random() * 0.9 : 0) + "s";
+      const dl = burst ? Math.random() * 0.9 : 0; drops.push(dl);
+      c.style.animationDelay = dl + "s";
       c.style.setProperty("--r", (Math.random() * 70 - 35) + "deg");
       c.style.setProperty("--dx", (Math.random() * 40 - 20) + "px");
       box.appendChild(c);
     }
+    sfxCoinDrop(drops); // 동전이 떨어지는 소리
   }
   function syncArcade() {
     if (st.use) { if (!timer) idleGame(); } else { stopGame(); stage.classList.remove("playing"); }

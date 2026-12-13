@@ -329,7 +329,7 @@ button{font:inherit;color:inherit}
 .meta .peel{grid-column:1/-1;font:500 11px var(--mono);letter-spacing:.04em;color:#8a8a90}
 /* 전시실 캡션: 떼어낼 수 있다는 걸 알리도록 4초마다 살짝 흔들린다 (transform과 따로 쓰는 rotate 속성이라 끌어 옮긴 위치는 그대로) */
 #s4 .meta{animation:capNudge 4s ease-in-out 1.2s infinite;transform-origin:50% 0}
-@keyframes capNudge{0%,84%,100%{rotate:0deg}87%{rotate:-2.6deg}90%{rotate:2.2deg}93%{rotate:-1.4deg}96%{rotate:.7deg}}
+@keyframes capNudge{0%,84%,100%{rotate:0deg}87%{rotate:-1.3deg}90%{rotate:1.1deg}93%{rotate:-.7deg}96%{rotate:.35deg}}
 @media (prefers-reduced-motion:reduce){#s4 .meta{animation:none}}
 #s4 .meta.dragging,#s4 .meta:hover{animation:none}
 .meta.dragging{transition:none;cursor:grabbing;box-shadow:0 16px 24px -14px rgba(0,0,0,.45);z-index:40}
@@ -651,8 +651,8 @@ button{font:inherit;color:inherit}
   </div>
 </section>
 
-<script src="app.js?v=153"></script>
-<script src="door.js?v=153"></script>
+<script src="app.js?v=155"></script>
+<script src="door.js?v=155"></script>
 <script>
 /* 전시 제목 밑: 문이 열리면 작품이 오른쪽 끝에서 1번부터 차례로 들어와 왼쪽으로 흘러간다 */
 (function () {
