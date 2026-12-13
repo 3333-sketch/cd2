@@ -170,7 +170,9 @@ button{font:inherit;color:inherit}
 .ht-1{font:400 112px/1 var(--sans);letter-spacing:-.03em}
 .ht-2{margin-top:10px;font:400 46px/1.1 var(--sans);letter-spacing:-.02em;color:#8a8a8e}
 /* 홀: 전시 기조 */
-.hall-statement{position:absolute;width:780px;color:#333336}
+.hall-statement{position:absolute;width:max-content;color:#333336}
+.hall-statement h2,.hall-statement p{contain:inline-size}
+.hall-statement p.lead{contain:none;white-space:nowrap}
 .hall-statement h2{margin:0 0 16px;font:400 18px/1.85 var(--sans);color:#2b2b30;word-break:keep-all}
 .hall-statement p{margin:0 0 16px;font:400 18px/1.85 var(--sans);color:#2b2b30;word-break:keep-all}
 .sign{position:absolute;font:500 15px var(--mono);letter-spacing:.06em;color:var(--ink)}
@@ -444,7 +446,7 @@ button{font:inherit;color:inherit}
 .tv{position:absolute;inset:-26px -26px -60px -26px;border-radius:28px;background:#2a2622;box-shadow:inset 0 0 0 2px #1d1a17,0 22px 40px -22px rgba(0,0,0,.6);z-index:-1}
 .tv .knobs{position:absolute;right:30px;bottom:20px;display:flex;gap:10px}
 /* 3번 방 소리: 턴테이블과 곡 목록 */
-.snd{position:absolute;left:calc(var(--ax) + var(--pw) / 2 + 36px);width:min(230px,calc(100% - var(--ax) - var(--pw) / 2 - 52px));top:calc(var(--ay) - var(--ph) / 2);box-sizing:border-box;z-index:10;background:#1c1c1f;color:#eee;padding:10px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;box-shadow:0 18px 30px -18px rgba(0,0,0,.6);animation:fadeIn .5s ease both}
+.snd{position:absolute;left:calc(var(--ax) + var(--pw) / 2 + 36px);width:min(230px,calc(100% - var(--ax) - var(--pw) / 2 - 52px));top:calc(var(--ay) - var(--ph) / 2);box-sizing:border-box;z-index:10;background:#1c1c1f;color:#eee;padding:10px 12px;display:flex;flex-direction:column;gap:8px;overflow:visible;box-shadow:0 18px 30px -18px rgba(0,0,0,.6);animation:fadeIn .5s ease both}
 .snd .tt{position:relative;height:96px;flex:none;background:#2c2c30;border-radius:4px}
 .snd .rec{position:absolute;left:8%;top:8%;height:84%;width:auto;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1b1b1d 2px 4px);box-shadow:0 0 0 2px #0b0b0c}
 .snd .rec::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#7a1d2a}
@@ -455,13 +457,16 @@ button{font:inherit;color:inherit}
 .tl-list{list-style:none;margin:0;padding:0;counter-reset:tr;align-self:start;min-width:0}
 .tl-list li{counter-increment:tr}
 .tl-list li:first-child button{border-top:0}
-.tl-list button{display:block;width:100%;border:0;background:none;color:#bbb;font:400 12px/1.3 var(--sans);text-align:left;padding:4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;border-top:1px solid #333}
-.tl-list button::before{content:counter(tr);color:#777;display:inline-block;width:16px}
+.tl-list button{display:block;width:100%;border:0;background:none;color:#bbb;font:400 12px/1.3 var(--sans);text-align:left;padding:4px 2px 4px 18px;text-indent:-16px;white-space:normal;cursor:pointer;border-top:1px solid #333}
+.tl-list button::before{content:counter(tr);color:#777;display:inline-block;width:16px;text-indent:0}
 .tl-list button:hover,.tl-list button.on{color:#fff}
 .snd-bar{position:static;background:none;padding:0;min-width:0;height:28px}
 .snd-bar .yt-seek{min-width:0;width:100%}
 .snd-note{margin:0;font-size:11px;color:#c9a0a0}
-.snd-yt{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+/* 광고가 나올 때만 플레이어 위에 건너뛰기 부분만 잘라 보여준다 */
+.snd-yt{position:absolute;right:0;bottom:calc(100% + 8px);width:200px;height:80px;overflow:hidden;opacity:0;pointer-events:none;background:#000;box-shadow:0 10px 20px -12px rgba(0,0,0,.6);transition:opacity .2s}
+.snd-yt.ad{opacity:1;pointer-events:auto}
+.snd-yt iframe{position:absolute;left:-440px;top:-270px;width:640px;height:360px;border:0}
 .bg.store{animation:fadeIn .6s ease both}
 .bg.store svg{display:block;width:100%;height:100%}
 .stage.on-purpose:has(.store) .panel{opacity:0}
@@ -646,8 +651,8 @@ button{font:inherit;color:inherit}
   </div>
 </section>
 
-<script src="app.js?v=149"></script>
-<script src="door.js?v=149"></script>
+<script src="app.js?v=151"></script>
+<script src="door.js?v=151"></script>
 <script>
 /* 전시 제목 밑: 문이 열리면 작품이 오른쪽 끝에서 1번부터 차례로 들어와 왼쪽으로 흘러간다 */
 (function () {

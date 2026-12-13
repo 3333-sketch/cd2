@@ -375,7 +375,7 @@
   // 전시 기조 (편집자의 글): 제목 아래, 제목과 왼쪽 맞춤
   el("div", "hall-statement", `left:${HX + 380}px;top:${HY + 340}px`, `
     <h2>미술관은 무엇을 지우고, 무엇을 덧씌우는가?</h2>
-    <p>선정 도서 《누가 화이트 큐브를 두려워하랴》는 하나의 질문에서 출발한다. 그래픽 디자인을 어떻게 전시할 것인가.</p>
+    <p class="lead">선정 도서 《누가 화이트 큐브를 두려워하랴》는 하나의 질문에서 출발한다. 그래픽 디자인을 어떻게 전시할 것인가.</p>
     <p>흰 벽과 넓은 여백, 작가명과 소장처를 적은 캡션은 그 자체로 하나의 맥락이다. 미술관은 단순한 건물이 아니라 무엇을 작품으로 볼지 정하는 제도이다.</p>
     <p>다섯 작품은 미술관이 지우는 것들을 서로 다른 방식으로 보여준다. 포스터는 멈춰 있는 인쇄물, 타이틀 시퀀스는 움직이는 영상, 뮤직비디오는 소리로 듣는 매체, 게임은 손과 눈으로 참여하는 매체이다. 마지막 방에는 이 웹진 자체를 걸었다.</p>
     <p>방마다 처음에는 ‘미술관’만 켜져 있다. 맥락을 하나씩 켜고 캡션을 끌어 옮기며, 화이트 큐브가 무엇을 지우고 무엇을 보여주는지 직접 느껴보길 바란다.</p>`);
@@ -955,13 +955,22 @@
     const pp = box.querySelector(".yt-pp"), seek = box.querySelector(".yt-seek"), note = box.querySelector(".snd-note");
     let drag = false, curT = -1;
     const setPP = (on) => { pp.textContent = on ? "❚❚" : "▶"; box.classList.toggle("spin", on); };
+    const ytBox = box.querySelector(".snd-yt");
+    let want = false, lastT = -1, stuck = 0;
     const tick = () => {
+      // 유튜브: 재생을 원하는데 곡이 1.5초 넘게 진행되지 않으면 광고로 보고 건너뛰기 부분을 보여준다
+      if (sndYT && sndYT.getPlayerState) {
+        let t = 0, s = -1; try { t = sndYT.getCurrentTime() || 0; s = sndYT.getPlayerState(); } catch (_) {}
+        const moving = s === 1 && t !== lastT; lastT = t;
+        stuck = want && !moving && s !== 2 && s !== 0 ? stuck + 1 : 0;
+        ytBox.classList.toggle("ad", stuck >= 6);
+      } else ytBox.classList.remove("ad");
       if (drag) return;
       if (sndAudio && sndAudio.duration) seek.value = Math.round(sndAudio.currentTime / sndAudio.duration * 1000);
       else if (sndYT && sndYT.getDuration && sndYT.getDuration()) seek.value = Math.round(sndYT.getCurrentTime() / sndYT.getDuration() * 1000);
     };
     function play(i) {
-      stopSound(); pauseVideo(); curT = i; note.hidden = true;
+      stopSound(); pauseVideo(); curT = i; note.hidden = true; want = true; stuck = 0; lastT = -1; ytBox.classList.remove("ad");
       box.querySelectorAll(".tl-list button").forEach((b, j) => b.classList.toggle("on", j === i));
       const t = tracks[i];
       const a = new Audio(t.file);
@@ -975,9 +984,9 @@
         if (location.protocol === "file:" || !t.yt) { note.textContent = `${t.file} 파일을 넣으면 재생돼요`; note.hidden = false; setPP(false); return; }
         loadYT().then(() => {
           if (!box.isConnected || curT !== i) return;
-          sndYT = new YT.Player("sndFrame", { videoId: t.yt, height: "1", width: "1",
+          sndYT = new YT.Player("sndFrame", { videoId: t.yt, height: "360", width: "640",
             playerVars: { autoplay: 1, controls: 0, playsinline: 1, origin: location.origin },
-            events: { onStateChange: (e) => setPP(e.data === 1) } });
+            events: { onStateChange: (e) => { setPP(e.data === 1); if (e.data === 0) want = false; } } });
         });
       }, { once: true });
       a.play().catch(() => {});
@@ -987,7 +996,7 @@
     pp.addEventListener("click", () => {
       if (curT < 0) return play(0);
       if (sndAudio) { if (sndAudio.paused) { pauseVideo(); sndAudio.play(); } else sndAudio.pause(); }
-      else if (sndYT && sndYT.getPlayerState) { if (sndYT.getPlayerState() === 1) sndYT.pauseVideo(); else { pauseVideo(); sndYT.playVideo(); } }
+      else if (sndYT && sndYT.getPlayerState) { if (sndYT.getPlayerState() === 1) { want = false; sndYT.pauseVideo(); } else { want = true; pauseVideo(); sndYT.playVideo(); } }
     });
     seek.addEventListener("input", () => { drag = true; });
     seek.addEventListener("change", () => {
