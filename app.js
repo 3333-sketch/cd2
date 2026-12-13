@@ -124,9 +124,9 @@
       // 소리: 같은 앨범의 다른 곡. audio 폴더의 파일을 먼저 찾고, 없으면 yt(유튜브 ID)로 재생한다
       tracks: [
         { title: "Sign o' the Times", file: "audio/sign-o-the-times.mp3", yt: "8EdxM72EZ94" },
-        { title: "U Got the Look", file: "audio/u-got-the-look.mp3", yt: "" },
-        { title: "If I Was Your Girlfriend", file: "audio/if-i-was-your-girlfriend.mp3", yt: "" },
-        { title: "I Could Never Take the Place of Your Man", file: "audio/i-could-never-take-the-place-of-your-man.mp3", yt: "" }
+        { title: "U Got the Look", file: "audio/u-got-the-look.mp3", yt: "_jCuroTbqBI" },
+        { title: "If I Was Your Girlfriend", file: "audio/if-i-was-your-girlfriend.mp3", yt: "TxdlbQ79RcM" },
+        { title: "I Could Never Take the Place of Your Man", file: "audio/i-could-never-take-the-place-of-your-man.mp3", yt: "t5Px4jY1TVc" }
       ],
       meta: [["작가.", "프린스"], ["연도.", "1987"], ["매체.", "뮤직비디오"], ["출처.", "[공식 채널 기입]"]],
       world: { img: "images/room3-sign.jpg", w: 500, ratio: 3 / 4, alt: "프린스 「Sign o' the Times」 뮤직비디오 화면" },
@@ -855,6 +855,29 @@
 
   // 2번 방 '사용': 실제 영상(유튜브). 재생·정지와 시간 막대만 둔다. 끄면 플레이어를 없애 소리도 멈춘다
   let ytPlayer = null, ytTimer = null, ytApi = null;
+  // 소리와 사용(영상)이 겹치지 않게: 나중에 누른 쪽만 소리를 낸다. 다른 쪽은 멈추고 음소거한다(광고 중에도 겹치지 않게)
+  let vidWant = false, sndWant = false;
+  function silenceSound() {
+    sndWant = false;
+    if (sndAudio) sndAudio.pause();
+    if (sndYT) { try { sndYT.pauseVideo(); sndYT.mute(); } catch (_) {} }
+  }
+  function silenceVideo() {
+    vidWant = false;
+    const v = stage.querySelector(".yt video"); if (v) v.pause();
+    if (ytPlayer) { try { ytPlayer.pauseVideo(); ytPlayer.mute(); } catch (_) {} }
+  }
+  function videoPressed() { vidWant = true; silenceSound(); if (ytPlayer) { try { ytPlayer.unMute(); } catch (_) {} } }
+  // 유튜브 화면(iframe)을 직접 누른 경우: 창의 포커스가 iframe으로 넘어가는 것으로 알아챈다
+  window.addEventListener("blur", () => setTimeout(() => {
+    const a = document.activeElement;
+    if (!a || a.tagName !== "IFRAME") return;
+    if (a.id === "ytFrame") {
+      let s = -1; try { s = ytPlayer.getPlayerState(); } catch (_) {}
+      if (s !== 2) videoPressed(); else vidWant = false;
+    }
+    window.focus();
+  }, 300));
   function loadYT() {
     if (ytApi) return ytApi;
     ytApi = new Promise((res) => {
@@ -876,6 +899,7 @@
     const want = !!box && !!vid && st.use;
     if (!want) { killVideo(); if (box) box.innerHTML = ""; return; }
     if (box.firstChild) return;
+    videoPressed(); // 사용을 켜면 영상이 자동 재생되므로, 누른 것으로 본다
     // 1) 커디/video/vertigo.mp4 가 있으면 그 파일을 재생한다 (index.html을 바로 열어도 재생됨)
     const v = document.createElement("video");
     v.src = vid.file; v.playsInline = true; v.preload = "auto";
@@ -886,10 +910,10 @@
     box.prepend(v);
     const lpp = box.querySelector(".yt-pp"), lseek = box.querySelector(".yt-seek");
     let ldrag = false;
-    const ltoggle = () => { if (v.paused) v.play(); else v.pause(); };
+    const ltoggle = () => { if (v.paused) { videoPressed(); v.play(); } else v.pause(); };
     lpp.addEventListener("click", ltoggle);
     box.querySelector(".yt-hit").addEventListener("click", ltoggle);
-    v.addEventListener("play", () => { if (sndAudio) sndAudio.pause(); if (sndYT && sndYT.pauseVideo) sndYT.pauseVideo(); lpp.textContent = "❚❚"; lpp.setAttribute("aria-label", "정지"); });
+    v.addEventListener("play", () => { if (!vidWant) { v.pause(); return; } lpp.textContent = "❚❚"; lpp.setAttribute("aria-label", "정지"); });
     v.addEventListener("pause", () => { lpp.textContent = "▶"; lpp.setAttribute("aria-label", "재생"); });
     v.addEventListener("timeupdate", () => { if (!ldrag && v.duration) lseek.value = Math.round(v.currentTime / v.duration * 1000); });
     lseek.addEventListener("input", () => { ldrag = true; });
@@ -910,7 +934,7 @@
       <div class="yt-bar"><button class="yt-pp" type="button" aria-label="정지">❚❚</button><input class="yt-seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치"></div>`;
     const pp = box.querySelector(".yt-pp"), seek = box.querySelector(".yt-seek");
     let dragging = false;
-    const toggle = () => { if (!ytPlayer) return; const s = ytPlayer.getPlayerState(); if (s === 1) ytPlayer.pauseVideo(); else ytPlayer.playVideo(); };
+    const toggle = () => { if (!ytPlayer) return; const s = ytPlayer.getPlayerState(); if (s === 1) { vidWant = false; ytPlayer.pauseVideo(); } else { videoPressed(); ytPlayer.playVideo(); } };
     pp.addEventListener("click", toggle);
     seek.addEventListener("input", () => { dragging = true; });
     seek.addEventListener("change", () => { if (ytPlayer) ytPlayer.seekTo(ytPlayer.getDuration() * seek.value / 1000, true); dragging = false; });
@@ -920,7 +944,7 @@
         videoId: ytId,
         playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3, modestbranding: 1, origin: location.origin },
         events: {
-          onStateChange: (e) => { const on = e.data === 1; if (on) { if (sndAudio) sndAudio.pause(); if (sndYT && sndYT.pauseVideo) sndYT.pauseVideo(); } pp.textContent = on ? "❚❚" : "▶"; pp.setAttribute("aria-label", on ? "정지" : "재생"); }
+          onStateChange: (e) => { const on = e.data === 1; if (on && !vidWant) { ytPlayer.pauseVideo(); return; } pp.textContent = on ? "❚❚" : "▶"; pp.setAttribute("aria-label", on ? "정지" : "재생"); }
         }
       });
       ytTimer = setInterval(() => {
@@ -956,13 +980,13 @@
     let drag = false, curT = -1;
     const setPP = (on) => { pp.textContent = on ? "❚❚" : "▶"; box.classList.toggle("spin", on); };
     const ytBox = box.querySelector(".snd-yt");
-    let want = false, lastT = -1, stuck = 0;
+    let lastT = -1, stuck = 0;
     const tick = () => {
       // 유튜브: 재생을 원하는데 곡이 1.5초 넘게 진행되지 않으면 광고로 보고 건너뛰기 부분을 보여준다
       if (sndYT && sndYT.getPlayerState) {
         let t = 0, s = -1; try { t = sndYT.getCurrentTime() || 0; s = sndYT.getPlayerState(); } catch (_) {}
         const moving = s === 1 && t !== lastT; lastT = t;
-        stuck = want && !moving && s !== 2 && s !== 0 ? stuck + 1 : 0;
+        stuck = sndWant && !moving && s !== 2 && s !== 0 ? stuck + 1 : 0;
         ytBox.classList.toggle("ad", stuck >= 6);
       } else ytBox.classList.remove("ad");
       if (drag) return;
@@ -970,12 +994,12 @@
       else if (sndYT && sndYT.getDuration && sndYT.getDuration()) seek.value = Math.round(sndYT.getCurrentTime() / sndYT.getDuration() * 1000);
     };
     function play(i) {
-      stopSound(); pauseVideo(); curT = i; note.hidden = true; want = true; stuck = 0; lastT = -1; ytBox.classList.remove("ad");
+      stopSound(); silenceVideo(); curT = i; note.hidden = true; sndWant = true; stuck = 0; lastT = -1; ytBox.classList.remove("ad");
       box.querySelectorAll(".tl-list button").forEach((b, j) => b.classList.toggle("on", j === i));
       const t = tracks[i];
       const a = new Audio(t.file);
       sndAudio = a;
-      a.addEventListener("play", () => setPP(true));
+      a.addEventListener("play", () => { if (!sndWant) { a.pause(); return; } setPP(true); });
       a.addEventListener("pause", () => setPP(false));
       a.addEventListener("ended", () => setPP(false));
       a.addEventListener("error", () => {
@@ -986,7 +1010,7 @@
           if (!box.isConnected || curT !== i) return;
           sndYT = new YT.Player("sndFrame", { videoId: t.yt, height: "360", width: "640",
             playerVars: { autoplay: 1, controls: 0, playsinline: 1, origin: location.origin },
-            events: { onStateChange: (e) => { setPP(e.data === 1); if (e.data === 0) want = false; } } });
+            events: { onStateChange: (e) => { if (e.data === 1 && !sndWant) { sndYT.pauseVideo(); return; } setPP(e.data === 1); if (e.data === 0) sndWant = false; } } });
         });
       }, { once: true });
       a.play().catch(() => {});
@@ -995,8 +1019,8 @@
     box.querySelectorAll(".tl-list button").forEach((b) => b.addEventListener("click", () => play(+b.dataset.i)));
     pp.addEventListener("click", () => {
       if (curT < 0) return play(0);
-      if (sndAudio) { if (sndAudio.paused) { pauseVideo(); sndAudio.play(); } else sndAudio.pause(); }
-      else if (sndYT && sndYT.getPlayerState) { if (sndYT.getPlayerState() === 1) { want = false; sndYT.pauseVideo(); } else { want = true; pauseVideo(); sndYT.playVideo(); } }
+      if (sndAudio) { if (sndAudio.paused) { silenceVideo(); sndWant = true; sndAudio.play(); } else { sndWant = false; sndAudio.pause(); } }
+      else if (sndYT && sndYT.getPlayerState) { if (sndYT.getPlayerState() === 1) { sndWant = false; sndYT.pauseVideo(); } else { silenceVideo(); sndWant = true; try { sndYT.unMute(); } catch (_) {} sndYT.playVideo(); } }
     });
     seek.addEventListener("input", () => { drag = true; });
     seek.addEventListener("change", () => {
